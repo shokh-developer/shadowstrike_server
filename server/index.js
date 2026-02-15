@@ -1,5 +1,6 @@
 import express from 'express';
 import bodyParser from 'body-parser';
+import http from 'http';
 import { WebSocketServer } from 'ws';
 import { promises as fs } from 'fs';
 import path from 'path';
@@ -310,12 +311,9 @@ app.post('/api/profile/admin/block', async (req, res) => {
   return res.json({ ok: true, blocked });
 });
 
-const port = process.env.PORT || 3001;
-app.listen(port, () => console.log('Auth server listening on', port));
-
-// Basic WebSocket multiplayer server (simple room relay)
-const wssPort = Number(process.env.WS_PORT || 3002);
-const wss = new WebSocketServer({ port: wssPort });
+const port = Number(process.env.PORT || 3000);
+const server = http.createServer(app);
+const wss = new WebSocketServer({ server });
 // rooms: code -> { host: ws, clients: Set<ws> }
 const rooms = new Map();
 
@@ -371,4 +369,6 @@ wss.on('connection', (ws) => {
   });
 });
 
-console.log('WebSocket server listening on', wssPort);
+server.listen(port, () => {
+  console.log('HTTP+WS server listening on', port);
+});
