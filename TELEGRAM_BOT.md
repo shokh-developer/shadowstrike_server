@@ -32,4 +32,11 @@ python telegram_bot.py
 `/ban <game_username>`
 `/unban <game_username>`
 
+5. Vales topup approve/reject (admin):
+`/topups`
+Bot cheklar chiqarganda `To'g'ri` bosilsa vales beriladi, `Xato` bosilsa berilmaydi.
+
 Telegram username accountga link bo'lishi shart (`/connect` orqali).
+
+Topup tasdiqlash faqat `@shtursunov7` uchun yoqilgan.
+Admin uchun botga `/start` yozing, shunda yangi cheklar avtomatik chatga tushadi.
